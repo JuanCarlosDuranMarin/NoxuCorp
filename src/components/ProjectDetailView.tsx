@@ -46,13 +46,23 @@ export function ProjectDetailView({
 
   const hasVideoModules = project.screenModules.some((m) => Boolean(m.videoSrc));
 
-  const prewrittenMessage = `Hola Juan Carlos / NOXUCORP, me interesa adquirir ${
-    project.category === 'movil'
-      ? 'la aplicación móvil (APK)'
-      : 'el programa para ordenador'
-  } "${project.name}" en su última versión (${
-    project.version
-  }). ¿Podrías indicarme el valor para adquirirla y los pasos del depósito?`;
+  const prewrittenMessage = [
+    'Hola, Juan Carlos / NOXUCORP.',
+    '',
+    'Quisiera consultar por la adquisición de este proyecto:',
+    '',
+    `• Producto: ${
+      project.category === 'movil'
+        ? 'Aplicación móvil (APK)'
+        : 'Programa para ordenador'
+    }`,
+    `• Nombre: ${project.name}`,
+    `• Versión: ${project.version}`,
+    '',
+    '¿Podrías indicarme el precio y los pasos para realizar el depósito?',
+    '',
+    'Gracias.',
+  ].join('\n');
 
   const whatsappUrl = `https://wa.me/56956154862?text=${encodeURIComponent(
     prewrittenMessage
@@ -947,8 +957,8 @@ export function ProjectDetailView({
                 >
                   Mensaje preescrito para adquirir {project.name} por WhatsApp:
                 </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-neutral-100">
-                  “{prewrittenMessage}”
+                <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-neutral-100">
+                  {prewrittenMessage}
                 </p>
               </div>
             </div>
