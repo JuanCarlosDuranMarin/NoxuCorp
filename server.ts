@@ -3,7 +3,7 @@ import type { Request, Response } from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
-import { sendContactInquiry } from './src/server/contact';
+import { sendContactInquiry } from './api/contact';
 
 dotenv.config();
 
