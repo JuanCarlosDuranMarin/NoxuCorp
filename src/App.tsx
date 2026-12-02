@@ -6,7 +6,37 @@ import { ProjectsCatalog } from '@/src/components/ProjectsCatalog';
 import { ProjectDetailView } from '@/src/components/ProjectDetailView';
 import { ContactSection } from '@/src/components/ContactSection';
 import { Footer } from '@/src/components/Footer';
-import type { SoftwareProject } from '@/src/data/projects';
+import { PROJECTS_SORTED, type SoftwareProject } from '@/src/data/projects';
+
+interface AppHistoryState {
+  section: ActiveSection;
+  projectId?: string;
+}
+
+function readAppHistoryState(state: unknown): AppHistoryState | null {
+  if (typeof state !== 'object' || state === null || !('section' in state)) {
+    return null;
+  }
+
+  const section = state.section;
+  if (
+    section !== 'inicio' &&
+    section !== 'proyectos' &&
+    section !== 'contactos'
+  ) {
+    return null;
+  }
+
+  const projectId = 'projectId' in state ? state.projectId : undefined;
+  if (projectId !== undefined && typeof projectId !== 'string') {
+    return null;
+  }
+
+  return {
+    section,
+    ...(typeof projectId === 'string' ? { projectId } : {}),
+  };
+}
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<ActiveSection>('inicio');
@@ -31,19 +61,57 @@ export default function App() {
     }
   }, [pageTheme]);
 
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      const historyState = readAppHistoryState(event.state);
+      if (!historyState) return;
+
+      const project = historyState.projectId
+        ? PROJECTS_SORTED.find(({ id }) => id === historyState.projectId) ?? null
+        : null;
+
+      setSelectedProject(project);
+      setActiveSection(historyState.section);
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   const handleNavigate = (section: ActiveSection) => {
+    window.history.replaceState({ section }, '', window.location.href);
     setSelectedProject(null);
     setActiveSection(section);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const handleSelectProject = (project: SoftwareProject) => {
+    const currentHistoryState = readAppHistoryState(window.history.state);
+    if (currentHistoryState?.section !== 'proyectos' || currentHistoryState.projectId) {
+      window.history.pushState(
+        { section: 'proyectos' } satisfies AppHistoryState,
+        '',
+        window.location.href
+      );
+    }
+    window.history.pushState(
+      { section: 'proyectos', projectId: project.id } satisfies AppHistoryState,
+      '',
+      window.location.href
+    );
     setSelectedProject(project);
     setActiveSection('proyectos');
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const handleBackToProjects = () => {
+    const currentHistoryState = readAppHistoryState(window.history.state);
+    if (currentHistoryState?.projectId) {
+      window.history.back();
+      return;
+    }
+
     setSelectedProject(null);
     setActiveSection('proyectos');
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -54,6 +122,11 @@ export default function App() {
       selectedProject?.category === 'movil'
         ? 'Aplicación Móvil'
         : 'Programa para Ordenador';
+    window.history.replaceState(
+        { section: 'contactos' } satisfies AppHistoryState,
+        '',
+        window.location.href
+    );
     setSelectedProject(null);
     setContactPrefill({
       projectType: categoryLabel,
