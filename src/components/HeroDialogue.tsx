@@ -72,7 +72,7 @@ export function HeroDialogue({ onGoToContact }: HeroDialogueProps) {
           </div>
 
           {/* Cubo 3D NOXUCORP con esquinas redondeadas selladas */}
-          <div className="hero-logo absolute top-1/2 right-[1.5%] -translate-y-1/2 max-[760px]:top-auto max-[760px]:right-1/2 max-[760px]:bottom-[25px] max-[760px]:translate-x-1/2 max-[760px]:translate-y-0">
+          <div className="hero-logo absolute top-1/2 right-[1.5%] -translate-y-1/2 max-[760px]:top-auto max-[760px]:right-1/2 max-[760px]:bottom-[25px] max-[760px]:translate-y-0">
             <NoxuCube3D />
           </div>
         </div>

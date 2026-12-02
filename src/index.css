@@ -134,7 +134,12 @@
     justify-content: center;
     margin-top: 1rem;
     transform: none;
-    translate: none;
+  }
+}
+
+@media (max-width: 760px) and (orientation: landscape) {
+  .hero-logo {
+    transform: translateX(50%);
   }
 }
 
