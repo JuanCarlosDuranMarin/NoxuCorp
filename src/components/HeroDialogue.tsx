@@ -33,8 +33,8 @@ export function HeroDialogue({ onGoToContact }: HeroDialogueProps) {
           className="noxu-orbit-reverse pointer-events-none absolute -right-[15vw] -bottom-[20vw] -z-10 h-[50vw] min-h-[300px] w-[50vw] min-w-[300px] rounded-full border border-[#171714]/12 blur-[1px]"
         />
 
-        <div className="relative mx-auto w-full max-w-[1160px]">
-          <div className="relative z-[2] w-[min(57%,620px)] max-[760px]:w-full">
+        <div className="hero-content relative mx-auto w-full max-w-[1160px]">
+          <div className="hero-copy relative z-[2] w-[min(57%,620px)] max-[760px]:w-full">
             <motion.h1
               initial={textHidden}
               whileInView={textVisible}
@@ -72,7 +72,7 @@ export function HeroDialogue({ onGoToContact }: HeroDialogueProps) {
           </div>
 
           {/* Cubo 3D NOXUCORP con esquinas redondeadas selladas */}
-          <div className="absolute top-1/2 right-[1.5%] -translate-y-1/2 max-[760px]:top-auto max-[760px]:right-1/2 max-[760px]:bottom-[25px] max-[760px]:translate-x-1/2 max-[760px]:translate-y-0">
+          <div className="hero-logo absolute top-1/2 right-[1.5%] -translate-y-1/2 max-[760px]:top-auto max-[760px]:right-1/2 max-[760px]:bottom-[25px] max-[760px]:translate-x-1/2 max-[760px]:translate-y-0">
             <NoxuCube3D />
           </div>
         </div>

@@ -118,6 +118,23 @@
   will-change: transform, opacity;
 }
 
+@media (max-width: 760px) and (orientation: portrait) {
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-logo {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    align-self: center;
+    margin-top: 1rem;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .noxu-orbit,
   .noxu-orbit-reverse,
