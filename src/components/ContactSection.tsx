@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { motion } from 'motion/react';
-import { Check, Lock, Mail, Send } from 'lucide-react';
+import { Check, Lock, Send } from 'lucide-react';
 
 interface ContactPrefill {
   projectType: string;
@@ -15,8 +15,26 @@ interface ContactSectionProps {
 interface SubmitSuccess {
   id: string;
   targetEmail: string;
-  emailDispatched: boolean;
-  mailtoUrl: string;
+}
+
+interface ContactApiResponse {
+  ok: boolean;
+  error?: string;
+  id?: string;
+  targetEmail?: string;
+}
+
+function isContactApiResponse(value: unknown): value is ContactApiResponse {
+  if (typeof value !== 'object' || value === null) return false;
+
+  const response = value as Record<string, unknown>;
+  return (
+    typeof response.ok === 'boolean' &&
+    (response.error === undefined || typeof response.error === 'string') &&
+    (response.id === undefined || typeof response.id === 'string') &&
+    (response.targetEmail === undefined ||
+      typeof response.targetEmail === 'string')
+  );
 }
 
 export function ContactSection({ prefill }: ContactSectionProps) {
@@ -69,7 +87,20 @@ export function ContactSection({ prefill }: ContactSectionProps) {
         }),
       });
 
-      const data = await response.json();
+      let responseData: unknown;
+      try {
+        responseData = await response.json();
+      } catch {
+        setErrorMsg('El servidor respondió de forma inesperada. Inténtalo nuevamente.');
+        return;
+      }
+
+      if (!isContactApiResponse(responseData)) {
+        setErrorMsg('El servidor respondió de forma inesperada. Inténtalo nuevamente.');
+        return;
+      }
+
+      const data = responseData;
       if (!response.ok || !data.ok) {
         setErrorMsg(
           data.error || 'No se pudo procesar tu solicitud. Inténtalo nuevamente.'
@@ -77,11 +108,14 @@ export function ContactSection({ prefill }: ContactSectionProps) {
         return;
       }
 
+      if (typeof data.id !== 'string' || typeof data.targetEmail !== 'string') {
+        setErrorMsg('El servidor respondió de forma inesperada. Inténtalo nuevamente.');
+        return;
+      }
+
       setSuccessData({
         id: data.id,
         targetEmail: data.targetEmail,
-        emailDispatched: Boolean(data.emailDispatched),
-        mailtoUrl: data.mailtoUrl,
       });
     } catch {
       setErrorMsg(
@@ -130,11 +164,11 @@ export function ContactSection({ prefill }: ContactSectionProps) {
                 <Check className="h-6 w-6" />
               </div>
               <h2 className="mt-4 font-display text-2xl font-bold text-white">
-                Solicitud preparada para NOXUCORP
+                Solicitud enviada a NOXUCORP
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-neutral-300">
                 Tu consulta con asunto <strong className="text-white">“{subject}”</strong> fue
-                registrada para{' '}
+                enviada a{' '}
                 <strong className="font-mono text-[#fab327]">
                   {successData.targetEmail}
                 </strong>{' '}
@@ -145,21 +179,7 @@ export function ContactSection({ prefill }: ContactSectionProps) {
                 .
               </p>
 
-              {!successData.emailDispatched && (
-                <p className="mt-3 text-xs leading-relaxed text-neutral-400">
-                  Haz clic en el siguiente botón para completar el envío directamente desde tu
-                  correo hacia <span className="font-mono text-neutral-200">{ownerEmail}</span>:
-                </p>
-              )}
-
               <div className="mt-6 flex flex-wrap gap-3">
-                <a
-                  href={successData.mailtoUrl}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#fab327] px-5 py-3 text-xs font-extrabold text-[#171714] transition-colors hover:bg-[#ffe66d] whitespace-nowrap"
-                >
-                  <Mail className="h-4 w-4" />
-                  Enviar correo ahora
-                </a>
                 <button
                   type="button"
                   onClick={handleReset}
