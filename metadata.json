@@ -1,0 +1,6 @@
+{
+  "name": "Noxus Corp",
+  "description": "Empresa independiente de desarrollo de software móvil y programas para ordenadores en Arica, Chile, fundada por Juan Carlos Durán Marín.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

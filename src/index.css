@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #e09a14;
+    color: #171714;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes noxuOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes noxuSpin {
+  from {
+    transform: rotateX(-12deg) rotateY(0deg) rotateZ(5deg);
+  }
+  to {
+    transform: rotateX(-12deg) rotateY(360deg) rotateZ(5deg);
+  }
+}
+
+@keyframes noxuFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -18px;
+  }
+}
+
+@keyframes noxuShadow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(0.82);
+    opacity: 0.45;
+  }
+}
+
+@keyframes floatTiltPhone {
+  0%, 100% {
+    transform: perspective(1100px) translateY(0px) rotateY(-10deg) rotateX(3deg);
+  }
+  50% {
+    transform: perspective(1100px) translateY(-14px) rotateY(10deg) rotateX(-2deg);
+  }
+}
+
+@keyframes floatTiltDesktop {
+  0%, 100% {
+    transform: perspective(1300px) translateY(0px) rotateY(-6deg) rotateX(2deg);
+  }
+  50% {
+    transform: perspective(1300px) translateY(-10px) rotateY(6deg) rotateX(-1.5deg);
+  }
+}
+
+@keyframes ambientDrift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0px) scale(1.06);
+    opacity: 0.92;
+  }
+}
+
+.noxu-orbit {
+  animation: noxuOrbit 24s linear infinite;
+}
+
+.noxu-orbit-reverse {
+  animation: noxuOrbit 32s linear infinite reverse;
+}
+
+.noxu-cube-anim {
+  transform-style: preserve-3d;
+  animation: noxuFloat 5s ease-in-out infinite, noxuSpin 22s linear infinite;
+  will-change: transform, translate;
+}
+
+.noxu-shadow-anim {
+  animation: noxuShadow 5s ease-in-out infinite;
+}
+
+.animate-float-phone {
+  animation: floatTiltPhone 6.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.animate-float-desktop {
+  animation: floatTiltDesktop 7.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.animate-ambient-drift {
+  animation: ambientDrift 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noxu-orbit,
+  .noxu-orbit-reverse,
+  .noxu-cube-anim,
+  .noxu-shadow-anim,
+  .animate-float-phone,
+  .animate-float-desktop,
+  .animate-ambient-drift {
+    animation: none !important;
+    transform: none !important;
+    translate: none !important;
+  }
+}
